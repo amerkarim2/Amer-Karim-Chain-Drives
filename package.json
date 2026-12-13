@@ -1,0 +1,8 @@
+{
+"name": "amer-karim-chain-drives",
+"private": true,
+"scripts": {
+"test": "node --test"
+},
+"license": "MIT"
+}
