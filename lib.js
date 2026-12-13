@@ -16,12 +16,13 @@ function ratio(z1Raw,z2Raw,rpmRaw){
 }
 function length(z1Raw,z2Raw,centreRaw,pitchRaw){
   const z1=teeth(z1Raw,'عدد أسنان العجلة الصغيرة'),z2=teeth(z2Raw,'عدد أسنان العجلة الكبيرة'),C=positive(centreRaw,'المسافة بين المركزين (mm)'),p=positive(pitchRaw,'خطوة السلسلة (mm)');
+  const outside=p*(0.6+1/Math.tan(Math.PI/z1))+p*(0.6+1/Math.tan(Math.PI/z2));
+  if(C<=outside/2)throw Error('المسافة بين المركزين قصيرة جدًا، فالعجلتان تتلامسان. ارفع المسافة حتى تتجاوز نصف مجموع قطريهما الخارجيين.');
   const exact=2*C/p+(z1+z2)/2+Math.pow(z2-z1,2)*p/(4*Math.PI*Math.PI*C);
   const even=Math.ceil(exact/2)*2;
   const X=2*even-z1-z2;
   const inner=X*X-8*Math.pow(z2-z1,2)/(Math.PI*Math.PI);
-  if(inner<0)throw Error('المسافة بين المركزين قصيرة جدًا لهذا الطول من السلسلة.');
-  return {exact,even,centre:C,newCentre:p/8*(X+Math.sqrt(inner)),pitch:p,z1,z2};
+  return {exact,even,centre:C,newCentre:p/8*(X+Math.sqrt(inner)),pitch:p,z1,z2,minCentre:outside/2};
 }
 return {speed,ratio,length,fmt};
 }));

@@ -37,7 +37,7 @@ The defaults, 19 and 57 teeth at 500 mm centres with a 12.7 mm pitch, come to 11
 - A tooth count below 5, or one that is not a whole number.
 - A pitch, a speed, a power or a centre distance of zero or less.
 - Anything that is not a number.
-- A centre distance too short for the chosen length of chain.
+- A centre distance too short for the two sprockets to clear each other. Their outside diameters are p(0.6 + cot(pi/z)) each, and the centres must be more than half the sum: 160.77 mm for the 19 and 57 tooth defaults.
 
 ## Limits
 
@@ -45,6 +45,7 @@ The defaults, 19 and 57 teeth at 500 mm centres with a 12.7 mm pitch, come to 11
 - No check on the chain's own rating: the page does not compare the tension with the breaking load or the working load of a chain size, and it does not look up which pitch belongs to which standard chain number.
 - The speed is the average chain speed z p n / 60000. The pitch circle figure is the geometric one, and the two differ slightly because a chain runs as a polygon over the sprocket.
 - No sag, no lubrication, no wear stretch and no polygonal action: a worn chain lengthens and the centre distance in the answer is the new-chain value.
+- No check against a standard chain length, and no allowance for the half link that an odd length would need.
 - A fixed centre distance, not a tensioner. A drive with a movable jockey or an idler needs its own geometry.
 
 ## Run it
